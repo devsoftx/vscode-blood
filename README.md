@@ -51,9 +51,9 @@ Open this folder in VS Code and press F5. `npm test` type-checks, builds and run
 
 ## Project page
 
-The project page is configured for [devsoftx.github.io/vscode-blood](https://devsoftx.github.io/vscode-blood/). Its static source is in `docs/`. GitHub Actions assembles the page with the Blood logo and deploys it from `main` using `.github/workflows/pages.yml`. Enable **GitHub Pages → Build and deployment → GitHub Actions** in repository settings if Pages has not been enabled yet.
+The project page is configured for [devsoftx.github.io/vscode-blood](https://devsoftx.github.io/vscode-blood/). Its static source, including copies of the image kit files needed by previews, is in `docs/`. GitHub Actions verifies the image copies and deploys `docs/` from `main` using `.github/workflows/pages.yml`. Enable **GitHub Pages → Build and deployment → GitHub Actions** in repository settings if Pages has not been enabled yet.
 
-To preview locally, copy `docs/index.html`, `docs/styles.css`, `assets/blood-icon.svg`, and `assets/blood-mark-512.png` into a directory with the images under `assets/`, then serve that directory with any static HTTP server.
+To preview locally, serve `docs/` with any static HTTP server. For example, run `python -m http.server 8765 --directory docs` from the repository root.
 
 The extension and this page are covered by the [MIT License](LICENSE).
 

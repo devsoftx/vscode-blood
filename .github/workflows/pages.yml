@@ -5,8 +5,6 @@ on:
     branches: [main]
     paths:
       - docs/**
-      - assets/blood-icon.svg
-      - assets/blood-mark-512.png
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -28,13 +26,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Assemble static site
+      - name: Verify page images match the image kit
         run: |
-          mkdir -p _site/assets
-          cp docs/index.html docs/styles.css _site/
-          cp assets/blood-icon.svg assets/blood-mark-512.png _site/assets/
+          cmp assets/blood-icon.svg docs/assets/blood-icon.svg
+          cmp assets/blood-mark-512.png docs/assets/blood-mark-512.png
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: docs
       - id: deployment
         uses: actions/deploy-pages@v4
