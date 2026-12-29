@@ -153,9 +153,18 @@ class Window {
 
   /** Types into the box at the top, and returns the choices once the one named `label` is there. */
   async #quick(text, label) {
-    await this.#type(text);
-    return until(`"${label}" for ${text}`, () => this.#rows.evaluateAll((all) => all.map((row) => row.ariaLabel ?? "")),
-      (labels) => this.#find(labels, label) >= 0);
+    for (let tries = 5; ; tries--) {
+      await this.#type(text);
+      try {
+        return await until(`"${label}" for ${text}`, () => this.#rows.evaluateAll((all) => all.map((row) => row.ariaLabel ?? "")),
+          (labels) => this.#find(labels, label) >= 0, 10_000);
+      } catch (error) {
+        if (!tries) throw error;
+        // The list is made when the box opens, and just after VS Code starts it can miss some commands.
+        await this.page.keyboard.press("Escape");
+        await this.page.locator(".quick-input-widget").waitFor({ state: "hidden" });
+      }
+    }
   }
 
   async #type(text) {
@@ -271,7 +280,7 @@ class Window {
   /** Clicks a button in the notification, or closes it. */
   async answer(text, button) {
     const item = this.notifications(text).first();
-    // Another notification can move this one at any time, so a click at a position could miss.
+    // Not by position, because another notification can move this one at any time.
     const target = button ? item.getByRole("button", { name: button }) : item.locator(".codicon-notifications-clear");
     await target.dispatchEvent("click");
     await item.waitFor({ state: "hidden" });

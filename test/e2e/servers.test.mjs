@@ -54,15 +54,21 @@ test("a server that doesn't start is reported", () => withWindow({
   await win.open("app/main.blood");
   const message = "The Blood language server didn't start.";
   await win.notified(message);
-  await win.answer(message, "Show Output");
-  await win.page.locator(".output-view-container, .output-view").first().waitFor();
+  await win.answer(message);
+
+  // VS Code ignores a request to show an output channel that was only just made.
+  const output = win.page.locator(".part.panel").getByText("didn't start").first();
+  await until("the command shows the output", async () => {
+    await win.run("Blood: Show Language Server Output");
+    return output.waitFor({ timeout: 5000 }).then(() => true, () => false);
+  });
   await win.run("View: Hide Panel");
+  await output.waitFor({ state: "hidden" });
 
   await win.run("Blood: Restart Language Server");
   await win.notified(message);
-  await win.answer(message);
-  await win.run("Blood: Show Language Server Output");
-  await win.page.locator(".part.panel").getByText("didn't start").first().waitFor();
+  await win.answer(message, "Show Output");
+  await output.waitFor();
 
   win.set({ "blood.server.path": undefined });
   await win.open("app/main.blood");
