@@ -1,6 +1,7 @@
 {
   "name": "blood-language-server",
   "displayName": "Blood (Language Server)",
+  "icon": "assets/blood-icon-marketplace-128.png",
   "description": "Blood language support: live errors, hover, go to definition, symbols, folding and highlighting",
   "version": "0.1.0",
   "publisher": "local",
