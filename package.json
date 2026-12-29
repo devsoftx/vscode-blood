@@ -1,0 +1,122 @@
+{
+  "name": "blood-language-server",
+  "displayName": "Blood (Language Server)",
+  "description": "Blood language support: live errors, hover, go to definition, symbols, folding and highlighting",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devsoftx/vscode-blood.git"
+  },
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Only highlighting and editing rules work until you trust the folder. The language server doesn't start.",
+      "restrictedConfigurations": [
+        "blood.server.path"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "The language server needs files on disk."
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "blood",
+        "aliases": [
+          "Blood"
+        ],
+        "extensions": [
+          ".blood"
+        ],
+        "configuration": "./grammar/language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "blood",
+        "scopeName": "source.blood",
+        "path": "./grammar/blood.tmLanguage.json"
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "blood"
+      }
+    ],
+    "commands": [
+      {
+        "command": "blood.restartServer",
+        "title": "Restart Language Server",
+        "category": "Blood"
+      },
+      {
+        "command": "blood.showOutput",
+        "title": "Show Language Server Output",
+        "category": "Blood"
+      }
+    ],
+    "configuration": {
+      "title": "Blood",
+      "properties": {
+        "blood.server.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Start the Blood language server."
+        },
+        "blood.server.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Full path to the `blood` program. When empty, the extension looks on `PATH`, then in `~/.blood/bin`."
+        },
+        "blood.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Log the messages between VS Code and the language server."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "check": "tsc --noEmit",
+    "test": "npm run check && npm run build && node test/run.mjs",
+    "coverage": "npm run check && node build.mjs --coverage && node test/run.mjs --coverage",
+    "package": "vsce package --no-dependencies --skip-license",
+    "vscode:prepublish": "npm run check && npm run build"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "1.91",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "istanbul-lib-coverage": "^3.2.2",
+    "istanbul-lib-instrument": "^6.0.3",
+    "istanbul-lib-report": "^3.0.1",
+    "istanbul-reports": "^3.2.0",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,45 @@
+# Blood for VS Code, with the language server
+
+Highlighting and editing rules for `.blood` files, plus everything `blood lsp` offers:
+
+- errors as you type
+- hover text with signatures and docs
+- go to definition
+- document and workspace symbols, and folding
+
+The server doesn't have completion, rename, find references or formatting yet. Go to definition also doesn't open the installed standard library, though hover works there.
+
+## Install
+
+You need [Blood](https://github.com/anomalyco/blood#get-started), Node.js 22+ and VS Code 1.91+. Then:
+
+```sh
+git clone https://github.com/devsoftx/vscode-blood && cd vscode-blood
+npm install
+npm run package
+code --install-extension blood-language-server-0.1.0.vsix
+```
+
+This replaces the [extension in the Blood repository](https://github.com/anomalyco/blood/tree/dev/editors/textmate). If you have that one, uninstall it first: both define the `blood` language.
+
+## How it works
+
+The extension starts one `blood lsp` per project when you open a file from it. A project is the closest folder above the file with a `workspace.blood`, or else the closest with a `package.blood`. A file outside any project gets highlighting only, because `blood lsp` needs a `package.blood`. The server starts only in folders you trust.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `blood.server.enabled` | `true` | Starts the language server |
+| `blood.server.path` | empty | Full path to `blood`. When empty: `PATH`, then `~/.blood/bin` |
+| `blood.trace.server` | `off` | Logs the messages to and from the server |
+
+Commands: **Blood: Restart Language Server** and **Blood: Show Language Server Output**.
+
+## Develop
+
+Open this folder in VS Code and press F5. `npm test` type-checks, builds and runs the tests in a downloaded copy of VS Code. On Linux without a display, use `xvfb-run -a npm test`.
+
+`npm run coverage` runs the same tests, writes a report to `coverage/index.html` and fails if any statement, branch, function or line in `src/` isn't covered.
+
+## Credits
+
+This is an unofficial extension. The files in `grammar/` come unchanged from [`editors/textmate/`](https://github.com/anomalyco/blood/tree/dev/editors/textmate) in the Blood repository (last changed there in `31eb1c44d`), under the MIT license in [`grammar/LICENSE`](grammar/LICENSE).
