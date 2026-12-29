@@ -49,6 +49,15 @@ Open this folder in VS Code and press F5. `npm test` type-checks, builds and run
 
 `npm run coverage` runs the same tests, writes a report to `coverage/index.html` and fails if any statement, branch, function or line in `src/` isn't covered.
 
+## Release
+
+GitHub Actions tests every push and keeps the `.vsix` with the run. To publish one as a [GitHub release](https://github.com/devsoftx/vscode-blood/releases), change the version and push its tag:
+
+```sh
+npm version patch
+git push --follow-tags
+```
+
 ## Credits
 
 This is an unofficial extension. The files in `grammar/` come unchanged from [`editors/textmate/`](https://github.com/anomalyco/blood/tree/dev/editors/textmate) in the Blood repository (last changed there in `31eb1c44d`), under the MIT license in [`grammar/LICENSE`](grammar/LICENSE).
