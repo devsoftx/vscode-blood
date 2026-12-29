@@ -49,6 +49,14 @@ Open this folder in VS Code and press F5. `npm test` type-checks, builds and run
 
 `npm run coverage` runs the same tests, writes a report to `coverage/index.html` and fails if any statement, branch, function or line in `src/` isn't covered.
 
+## Project page
+
+The project page is configured for [devsoftx.github.io/vscode-blood](https://devsoftx.github.io/vscode-blood/). Its static source, including copies of the image kit files needed by previews, is in `docs/`. GitHub Actions verifies the image copies and deploys `docs/` from `main` using `.github/workflows/pages.yml`. Enable **GitHub Pages → Build and deployment → GitHub Actions** in repository settings if Pages has not been enabled yet.
+
+To preview locally, serve `docs/` with any static HTTP server. For example, run `python -m http.server 8765 --directory docs` from the repository root.
+
+The extension and this page are covered by the [MIT License](LICENSE).
+
 ## Release
 
 GitHub Actions tests every push and keeps the `.vsix` with the run. To publish one as a [GitHub release](https://github.com/devsoftx/vscode-blood/releases), change the version and push its tag:
