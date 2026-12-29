@@ -34,6 +34,10 @@ The extension starts one `blood lsp` per project when you open a file from it. A
 
 Commands: **Blood: Restart Language Server** and **Blood: Show Language Server Output**.
 
+### Blood file icon
+
+To show a red drop beside `.blood` files in the Explorer, open **Preferences: File Icon Theme** in the Command Palette and select **Blood Drop**. VS Code allows one file icon theme at a time, so this theme includes simple icons for other files and folders. The language features work with any file icon theme.
+
 ### Finding Blood
 
 When `blood.server.path` is empty, the extension uses the first `blood` it finds on `PATH`, then in:

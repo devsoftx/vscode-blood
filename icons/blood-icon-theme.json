@@ -1,0 +1,17 @@
+{
+  "iconDefinitions": {
+    "_file": { "iconPath": "./file.svg" },
+    "_folder": { "iconPath": "./folder.svg" },
+    "_folder_open": { "iconPath": "./folder-open.svg" },
+    "_blood": { "iconPath": "../assets/blood-file.svg" }
+  },
+  "file": "_file",
+  "folder": "_folder",
+  "folderExpanded": "_folder_open",
+  "fileExtensions": {
+    "blood": "_blood"
+  },
+  "languageIds": {
+    "blood": "_blood"
+  }
+}
