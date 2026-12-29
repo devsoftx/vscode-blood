@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101117">
+  <meta name="description" content="Blood for VS Code brings live diagnostics, hover docs, navigation, symbols, folding and highlighting to .blood files.">
+  <meta property="og:title" content="Blood for VS Code">
+  <meta property="og:description" content="Language tools for Blood, right in your editor.">
+  <meta property="og:image" content="https://devsoftx.github.io/vscode-blood/assets/blood-mark-512.png">
+  <meta name="twitter:card" content="summary">
+  <title>Blood for VS Code</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/blood-icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Blood for VS Code, home">
+      <img src="./assets/blood-icon.svg" alt="" width="38" height="38">
+      <span>Blood <span class="brand-sub">for VS Code</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#get-started">Get started</a>
+      <a href="#settings">Settings</a>
+    </nav>
+    <a class="header-link" href="https://github.com/devsoftx/vscode-blood">GitHub <span aria-hidden="true">→</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-copy">
+        <h1>Blood, right in<br>your editor.</h1>
+        <p>Live diagnostics, hover docs, navigation and symbols for <code>.blood</code> files.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#get-started">Get the extension <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="https://github.com/devsoftx/vscode-blood">View on GitHub <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="editor" aria-label="Illustration of a Blood file in an editor">
+        <div class="editor-titlebar"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>main.blood — Blood</span></div>
+        <div class="editor-body">
+          <div class="editor-rail" aria-hidden="true"><span>▣</span><span>⌕</span><span>⑂</span><span>◧</span></div>
+          <div class="editor-explorer" aria-hidden="true"><small>EXPLORER</small><strong>PROJECT</strong><span>▾ package.blood</span><span class="selected">⌁ main.blood</span></div>
+          <div class="editor-content">
+            <div class="editor-tab">⌁ &nbsp; main.blood</div>
+            <div class="code-lines" aria-hidden="true">
+              <div><em>1</em><span><b class="syntax-purple">namespace</b> app</span></div>
+              <div><em>2</em><span></span></div>
+              <div><em>3</em><span><b class="syntax-purple">pub fn</b> double(n: <b class="syntax-blue">u64</b>) -&gt; <b class="syntax-blue">u64</b> {</span></div>
+              <div><em>4</em><span>&nbsp;&nbsp;n * <b class="syntax-yellow">2</b></span></div>
+              <div><em>5</em><span>}</span></div>
+              <div><em>6</em><span></span></div>
+              
+            </div>
+          </div>
+        </div>
+        <div class="editor-status">Blood <span>Ln 4, Col 8</span></div>
+      </div>
+    </section>
+
+    <section class="features wrap section" id="features">
+      <div class="section-heading"><h2>Stay in the flow.</h2><p>The language tools you need while working in Blood.</p></div>
+      <div class="feature-grid">
+        <article><span class="feature-mark" aria-hidden="true">!</span><h3>Live errors</h3><p>See diagnostics as you type, directly in the editor.</p></article>
+        <article><span class="feature-mark" aria-hidden="true">?</span><h3>Hover docs</h3><p>Read signatures and documentation without leaving your file.</p></article>
+        <article><span class="feature-mark" aria-hidden="true">→</span><h3>Go to definition</h3><p>Jump to a symbol's definition in your project.</p></article>
+        <article><span class="feature-mark" aria-hidden="true">≡</span><h3>Symbols &amp; folding</h3><p>Browse symbols and fold code to focus on what matters.</p></article>
+      </div>
+    </section>
+
+    <section class="setup section" id="get-started">
+      <div class="wrap setup-layout">
+        <div class="section-heading setup-heading"><h2>Get started.</h2><p>Set up Blood and the extension in three steps.</p></div>
+        <ol class="steps">
+          <li><div class="step-number">01</div><div><h3>Install Blood</h3><p>Install the Blood compiler for your platform. The language server runs through <code>blood lsp</code>.</p><a href="https://github.com/anomalyco/blood#get-started">Blood installation guide <span aria-hidden="true">→</span></a></div></li>
+          <li><div class="step-number">02</div><div><h3>Install the extension</h3><p>Build a VSIX from this repository, then install it in VS Code 1.91 or newer. Node.js 22+ is needed to build it.</p><pre><code>git clone https://github.com/devsoftx/vscode-blood.git
+cd vscode-blood
+npm ci
+npm run package
+code --install-extension blood-language-server-0.1.0.vsix</code></pre><p class="step-note">Published packages, when available, appear on <a href="https://github.com/devsoftx/vscode-blood/releases">GitHub Releases</a>.</p></div></li>
+          <li><div class="step-number">03</div><div><h3>Open a trusted project</h3><p>Open a folder containing <code>package.blood</code> or <code>workspace.blood</code>, then open a <code>.blood</code> file. The extension starts one language server per project. Files outside a project still get highlighting.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="settings wrap section" id="settings">
+      <div class="section-heading"><h2>Make it yours.</h2><p>The extension finds Blood on your PATH, or in common install locations. Set an explicit path if needed.</p></div>
+      <div class="settings-layout"><div class="setting-list"><div><code>blood.server.path</code><span>Path to the Blood executable</span></div><div><code>blood.server.enabled</code><span>Turn the language server on or off</span></div><div><code>blood.trace.server</code><span>Log language server messages</span></div></div><pre class="settings-code"><code>{
+  "blood.server.path": "/path/to/blood"
+}</code></pre></div>
+      <p class="settings-note">Use <strong>Blood: Restart Language Server</strong> after changing server settings. The server starts only in trusted folders with files on disk. Completion, rename, references and formatting are not available yet.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><div class="brand"><img src="./assets/blood-icon.svg" alt="" width="30" height="30"><span>Blood <span class="brand-sub">for VS Code</span></span></div><p>Unofficial Blood extension. <a href="https://github.com/devsoftx/vscode-blood/blob/main/LICENSE">MIT License</a>.</p><a href="https://github.com/devsoftx/vscode-blood">Source on GitHub →</a></div></footer>
+</body>
+</html>

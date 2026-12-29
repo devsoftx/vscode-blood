@@ -102,7 +102,7 @@
     "check": "tsc --noEmit",
     "test": "npm run check && npm run build && node test/run.mjs",
     "coverage": "npm run check && node build.mjs --coverage && node test/run.mjs --coverage",
-    "package": "vsce package --no-dependencies --skip-license",
+    "package": "vsce package --no-dependencies",
     "vscode:prepublish": "npm run check && npm run build"
   },
   "dependencies": {

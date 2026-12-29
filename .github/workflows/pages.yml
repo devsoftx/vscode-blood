@@ -1,0 +1,40 @@
+name: Publish project page
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/**
+      - assets/blood-icon.svg
+      - assets/blood-mark-512.png
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Assemble static site
+        run: |
+          mkdir -p _site/assets
+          cp docs/index.html docs/styles.css _site/
+          cp assets/blood-icon.svg assets/blood-mark-512.png _site/assets/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
