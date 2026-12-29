@@ -6,8 +6,8 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readdirSync, realpathSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { downloadAndUnzipVSCode } from "@vscode/test-electron";
 import { reportCoverage } from "./coverage.mjs";
+import { downloadVSCode } from "./download.mjs";
 import { installExtension } from "./e2e/vscode.mjs";
 
 const root = join(import.meta.dirname, "..");
@@ -27,7 +27,7 @@ if (merge >= 0) {
     execFileSync(process.execPath, [vsce, "package", "--no-dependencies", "--skip-license", "-o", vsix], {
       cwd: root, stdio: "inherit", env: { ...process.env, ...(coverage && { BLOOD_COVERAGE: "1" }) },
     });
-    const code = await downloadAndUnzipVSCode(process.env.VSCODE_VERSION ?? "stable");
+    const code = await downloadVSCode();
     installExtension(code, vsix, join(dir, "extensions"));
     mkdirSync(join(dir, "coverage"));
 

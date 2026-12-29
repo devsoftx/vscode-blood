@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { runTests } from "@vscode/test-electron";
 import { reportCoverage } from "./coverage.mjs";
+import { downloadVSCode } from "./download.mjs";
 import { writeProjects } from "./projects.mjs";
 
 const dir = realpathSync(mkdtempSync(join(tmpdir(), "blood-vscode-")));
@@ -16,7 +17,7 @@ const coverageFile = join(dir, "coverage.json");
 
 try {
   await runTests({
-    version: process.env.VSCODE_VERSION ?? "stable",
+    vscodeExecutablePath: await downloadVSCode(),
     extensionDevelopmentPath: join(import.meta.dirname, ".."),
     extensionTestsPath: join(import.meta.dirname, "../dist/test/suite.js"),
     extensionTestsEnv: { BLOOD_TEST_FILES: join(dir, "files"), ...(coverage && { BLOOD_COVERAGE_FILE: coverageFile }) },
