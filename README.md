@@ -51,6 +51,14 @@ Open this folder in VS Code and press F5. `npm test` type-checks, builds and run
 
 `npm run e2e` installs the packaged `.vsix` in VS Code and uses it through the window: opening files, hovering, typing, clicking buttons. It needs Blood installed by its installer, and saves a screenshot to `test-results/` when a test fails. To run one file, add its name: `npm run e2e -- servers`. GitHub Actions runs these tests on Linux and Windows, and fails if together they don't cover all of `src/`. It runs them on macOS too, but a release doesn't wait for that.
 
+## Project page
+
+The project page is configured for [devsoftx.github.io/vscode-blood](https://devsoftx.github.io/vscode-blood/). Its static source, including copies of the image kit files needed by previews, is in `docs/`. GitHub Actions verifies the image copies and deploys `docs/` from `main` using `.github/workflows/pages.yml`. Enable **GitHub Pages → Build and deployment → GitHub Actions** in repository settings if Pages has not been enabled yet.
+
+To preview locally, serve `docs/` with any static HTTP server. For example, run `python -m http.server 8765 --directory docs` from the repository root.
+
+The extension and this page are covered by the [MIT License](LICENSE).
+
 ## Release
 
 Every push is tested, and GitHub Actions keeps the `.vsix` with the run. To publish one as a [GitHub release](https://github.com/devsoftx/vscode-blood/releases), change the version and push its tag:

@@ -24,7 +24,7 @@ if (merge >= 0) {
   try {
     const vsix = join(dir, "blood.vsix");
     const vsce = join(root, "node_modules/@vscode/vsce/vsce");
-    execFileSync(process.execPath, [vsce, "package", "--no-dependencies", "--skip-license", "-o", vsix], {
+    execFileSync(process.execPath, [vsce, "package", "--no-dependencies", "-o", vsix], {
       cwd: root, stdio: "inherit", env: { ...process.env, ...(coverage && { BLOOD_COVERAGE: "1" }) },
     });
     const code = await downloadVSCode();
