@@ -49,7 +49,7 @@ Open this folder in VS Code and press F5. `npm test` type-checks, builds and run
 
 `npm run coverage` runs the same tests, writes a report to `coverage/index.html` and fails if any statement, branch, function or line in `src/` isn't covered.
 
-`npm run e2e` installs the packaged `.vsix` in VS Code and uses it through the window: opening files, hovering, typing, clicking buttons. It needs Blood installed by its installer, and saves a screenshot to `test-results/` when a test fails. To run one file, add its name: `npm run e2e -- servers`. GitHub Actions runs these tests on Linux, Windows and macOS, and fails if together they don't cover all of `src/`.
+`npm run e2e` installs the packaged `.vsix` in VS Code and uses it through the window: opening files, hovering, typing, clicking buttons. It needs Blood installed by its installer, and saves a screenshot to `test-results/` when a test fails. To run one file, add its name: `npm run e2e -- servers`. GitHub Actions runs these tests on Linux and Windows, and fails if together they don't cover all of `src/`. It runs them on macOS too, but a release doesn't wait for that.
 
 ## Release
 
