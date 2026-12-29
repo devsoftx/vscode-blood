@@ -63,6 +63,19 @@ function catchCommand(id: string): { calls: unknown[][]; restore: () => void } {
   return { calls, restore: stub(vscode.commands, "executeCommand", { value }) };
 }
 
+/** Sets environment variables (`undefined` removes one) until the returned function is called. */
+function setEnv(values: Record<string, string | undefined>): () => void {
+  const apply = (env: Record<string, string | undefined>) => {
+    for (const [key, value] of Object.entries(env)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  };
+  const original = Object.fromEntries(Object.keys(values).map((key) => [key, process.env[key]]));
+  apply(values);
+  return () => apply(original);
+}
+
 async function withScript(body: string, use: (path: string, dir: string) => Promise<void>): Promise<void> {
   const dir = mkdtempSync(join(tmpdir(), "blood-script-"));
   try {
@@ -125,6 +138,52 @@ const tests: Record<string, () => Promise<void>> = {
       });
     } finally {
       process.env.PATH = path;
+    }
+  },
+
+  async "finds Blood where each system installs it"() {
+    const home = mkdtempSync(join(tmpdir(), "blood-home-"));
+    const local = join(home, "local app data");
+    const root = join(home, "custom root");
+    const restoreEnv = setEnv({ PATH: "", HOME: home, USERPROFILE: home, LOCALAPPDATA: local, BLOOD_HOME: root });
+    const install = (dir: string, exe: string) => {
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, exe), "", { mode: 0o755 });
+      return join(dir, exe);
+    };
+    try {
+      for (const platform of ["darwin", "linux"]) {
+        const restore = stub(process, "platform", { value: platform });
+        try {
+          // From last to first choice: each one wins over those before it.
+          for (const dir of [".local/blood", ".local/bin", ".blood/bin", "custom root/bin"]) {
+            const path = install(join(home, dir), "blood");
+            assert.equal(findBlood(""), path);
+          }
+          process.env.BLOOD_HOME = "relative";
+          assert.equal(findBlood(""), join(home, ".blood/bin/blood"));
+          process.env.BLOOD_HOME = root;
+        } finally {
+          restore();
+        }
+        for (const dir of [".local", ".blood", "custom root"]) rmSync(join(home, dir), { recursive: true });
+      }
+
+      const restore = stub(process, "platform", { value: "win32" });
+      try {
+        assert.equal(findBlood(""), undefined);
+        const fallback = install(join(home, "AppData/Local/Programs/Blood/bin"), "blood.exe");
+        assert.equal(findBlood(""), undefined, "LOCALAPPDATA wins over the default location");
+        const path = install(join(local, "Programs/Blood/bin"), "blood.exe");
+        assert.equal(findBlood(""), path);
+        delete process.env.LOCALAPPDATA;
+        assert.equal(findBlood(""), fallback);
+      } finally {
+        restore();
+      }
+    } finally {
+      restoreEnv();
+      rmSync(home, { recursive: true, force: true });
     }
   },
 
@@ -261,8 +320,7 @@ const tests: Record<string, () => Promise<void>> = {
     const restoreOpen = stub(vscode.env, "openExternal", {
       value: async (uri: vscode.Uri) => { opened.push(uri.toString()); return true; },
     });
-    const realPath = process.env.PATH;
-    const realHome = process.env.HOME;
+    let restoreEnv = () => {};
     let errors = answerErrors("Open Settings");
     try {
       await setPath("/no/such/blood");
@@ -272,8 +330,7 @@ const tests: Record<string, () => Promise<void>> = {
       assert.match(errors.messages[0], /\/no\/such\/blood/);
       errors.restore();
 
-      process.env.PATH = "";
-      process.env.HOME = files;
+      restoreEnv = setEnv({ PATH: "", HOME: files, USERPROFILE: files, LOCALAPPDATA: files, BLOOD_HOME: undefined });
       errors = answerErrors("Install Blood");
       await setPath(undefined);
       await until("install page opened", () => opened.length, (n) => n > 0);
@@ -291,8 +348,7 @@ const tests: Record<string, () => Promise<void>> = {
       errors.restore();
       restoreOpen();
       settingsPage.restore();
-      process.env.PATH = realPath;
-      process.env.HOME = realHome;
+      restoreEnv();
     }
     await vscode.commands.executeCommand("blood.restartServer");
     const { document } = await open("app/main.blood");

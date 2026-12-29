@@ -80,7 +80,7 @@
           "type": "string",
           "default": "",
           "scope": "machine-overridable",
-          "markdownDescription": "Full path to the `blood` program. When empty, the extension looks on `PATH`, then in `~/.blood/bin`."
+          "markdownDescription": "Full path to the `blood` program. When empty, the extension looks on `PATH`, then in the folders Blood is usually installed in."
         },
         "blood.trace.server": {
           "type": "string",

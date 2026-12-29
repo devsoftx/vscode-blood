@@ -29,16 +29,34 @@ The extension starts one `blood lsp` per project when you open a file from it. A
 | Setting | Default | What it does |
 |---|---|---|
 | `blood.server.enabled` | `true` | Starts the language server |
-| `blood.server.path` | empty | Full path to `blood`. When empty: `PATH`, then `~/.blood/bin` |
+| `blood.server.path` | empty | Full path to `blood`. When empty, it's [found automatically](#finding-blood) |
 | `blood.trace.server` | `off` | Logs the messages to and from the server |
 
 Commands: **Blood: Restart Language Server** and **Blood: Show Language Server Output**.
+
+### Finding Blood
+
+When `blood.server.path` is empty, the extension uses the first `blood` it finds on `PATH`, then in:
+
+- **Windows:** `%LOCALAPPDATA%\Programs\Blood\bin`
+- **macOS and Linux:** `$BLOOD_HOME/bin`, `~/.blood/bin`, `~/.local/bin`, `~/.local/blood`
+
+If you installed Blood somewhere else, set `blood.server.path`.
 
 ## Develop
 
 Open this folder in VS Code and press F5. `npm test` type-checks, builds and runs the tests in a downloaded copy of VS Code. On Linux without a display, use `xvfb-run -a npm test`.
 
 `npm run coverage` runs the same tests, writes a report to `coverage/index.html` and fails if any statement, branch, function or line in `src/` isn't covered.
+
+## Release
+
+GitHub Actions tests every push and keeps the `.vsix` with the run. To publish one as a [GitHub release](https://github.com/devsoftx/vscode-blood/releases), change the version and push its tag:
+
+```sh
+npm version patch
+git push --follow-tags
+```
 
 ## Credits
 
