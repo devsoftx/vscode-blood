@@ -181,7 +181,8 @@ class Window {
 
   async #choose(text, label) {
     const labels = await this.#quick(text, label);
-    await this.#rows.nth(this.#find(labels, label)).click();
+    // By its label, because the list can still change.
+    await this.page.locator(`.quick-input-list .monaco-list-row[aria-label=${JSON.stringify(labels[this.#find(labels, label)])}]`).click();
     await this.page.locator(".quick-input-widget").waitFor({ state: "hidden" });
   }
 
@@ -270,9 +271,9 @@ class Window {
   /** Clicks a button in the notification, or closes it. */
   async answer(text, button) {
     const item = this.notifications(text).first();
-    await item.hover();
-    if (button) await item.getByRole("button", { name: button }).click();
-    else await item.locator(".codicon-notifications-clear").click();
+    // Another notification can move this one at any time, so a click at a position could miss.
+    const target = button ? item.getByRole("button", { name: button }) : item.locator(".codicon-notifications-clear");
+    await target.dispatchEvent("click");
     await item.waitFor({ state: "hidden" });
   }
 }

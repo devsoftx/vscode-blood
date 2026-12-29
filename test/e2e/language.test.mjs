@@ -7,7 +7,7 @@ test("nothing starts until the folder is trusted", () => withWindow({ trust: fal
   await win.page.locator(".view-line span[class^=mtk]", { hasText: "namespace" }).first().waitFor();
   assert.equal(await win.hover(), "");
   assert.deepEqual(win.starts(), []);
-  await win.page.getByRole("button", { name: "Manage", exact: true }).first().click();
+  await win.run("Workspaces: Manage Workspace Trust");
   await win.page.locator(".workspace-trust-editor").getByRole("button", { name: "Trust", exact: true }).first().click();
   await until("the server starts", () => win.starts().length);
   await win.page.keyboard.press("Escape");
