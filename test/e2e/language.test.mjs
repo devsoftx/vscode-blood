@@ -16,7 +16,7 @@ test("nothing starts until the folder is trusted", () => withWindow({ trust: fal
 }));
 
 test("hover, definition, symbols, folding, errors and the message log", () => withWindow({
-  settings: { "blood.trace.server": "messages" }, args: ["--log=local.blood-language-server:trace"],
+  settings: { "blood.trace.server": "messages" }, args: ["--log=fabricio-rojas.blood-language-server:trace"],
 }, async (win) => {
   await win.open("app/main.blood");
   await win.hoverShows(/app\.double[\s\S]*Doubles a number/);

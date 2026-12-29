@@ -90,7 +90,7 @@ async function withScript(body: string, use: (path: string, dir: string) => Prom
 const tests: Record<string, () => Promise<void>> = {
   // Must run first: it replaces the trust event before the extension subscribes to it.
   async "nothing starts until the folder is trusted"() {
-    const extension = vscode.extensions.getExtension("local.blood-language-server")!;
+    const extension = vscode.extensions.getExtension("fabricio-rojas.blood-language-server")!;
     assert.equal(extension.isActive, false);
     let grant: (() => void) | undefined;
     const restoreEvent = stub(vscode.workspace, "onDidGrantWorkspaceTrust", {
@@ -417,7 +417,7 @@ const tests: Record<string, () => Promise<void>> = {
 
   // Must run last: the extension doesn't start servers again after this.
   async "shutting down stops every server for good"() {
-    const extension = vscode.extensions.getExtension("local.blood-language-server")!;
+    const extension = vscode.extensions.getExtension("fabricio-rojas.blood-language-server")!;
     // The module VS Code already loaded, not a second copy.
     const main = module.require(join(extension.extensionPath, "dist/extension.js")) as { deactivate(): Promise<void> };
     await main.deactivate();
