@@ -379,7 +379,7 @@ const tests: Record<string, () => Promise<void>> = {
   async "a server that ignores shutdown doesn't block a restart"() {
     if (process.platform === "win32") return;
     const reply = '{"jsonrpc":"2.0","id":0,"result":{"capabilities":{}}}';
-    const body = `#!/bin/sh\nprintf 'Content-Length: ${reply.length}\\r\\n\\r\\n${reply}'\nexec cat >/dev/null\n`;
+    const body = `#!/bin/sh\nprintf 'Content-Length: ${reply.length}\\r\\n\\r\\n${reply}'\ncat >/dev/null\n`;
     await withScript(body, async (script) => {
       await setPath(script);
       await vscode.commands.executeCommand("blood.restartServer");
