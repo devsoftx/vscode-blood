@@ -3,3 +3,5 @@ dist/
 .vscode-test/
 *.vsix
 coverage/
+coverage-e2e/
+test-results/

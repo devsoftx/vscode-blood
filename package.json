@@ -4,7 +4,7 @@
   "icon": "assets/blood-icon-marketplace-128.png",
   "description": "Blood language support: live errors, hover, go to definition, symbols, folding and highlighting",
   "version": "0.1.0",
-  "publisher": "local",
+  "publisher": "fabricio-rojas",
   "private": true,
   "license": "MIT",
   "repository": {
@@ -103,7 +103,9 @@
     "test": "npm run check && npm run build && node test/run.mjs",
     "coverage": "npm run check && node build.mjs --coverage && node test/run.mjs --coverage",
     "package": "vsce package --no-dependencies",
-    "vscode:prepublish": "npm run check && npm run build"
+    "vscode:prepublish": "npm run check && npm run build",
+    "e2e": "npm run check && node test/e2e.mjs",
+    "e2e:coverage": "npm run check && node test/e2e.mjs --coverage"
   },
   "dependencies": {
     "vscode-languageclient": "^12.0.0"
@@ -118,6 +120,7 @@
     "istanbul-lib-instrument": "^6.0.3",
     "istanbul-lib-report": "^3.0.1",
     "istanbul-reports": "^3.2.0",
+    "playwright-core": "^1.66.1",
     "typescript": "^7.1.2"
   }
 }
