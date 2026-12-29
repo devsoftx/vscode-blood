@@ -117,7 +117,7 @@ async function reportMissing(configured: string): Promise<void> {
   reportedMissing = true;
   const message = configured
     ? `"blood.server.path" must be the full path to the blood program. Nothing runnable is at: ${configured}`
-    : "Can't find the blood program on PATH or in ~/.blood/bin. Install Blood, or set its path.";
+    : "Can't find the blood program on PATH or in its usual install folders. Install Blood, or set its path.";
   output.error(message);
   const choice = await vscode.window.showErrorMessage(message, "Open Settings", "Install Blood");
   if (choice === "Open Settings") {

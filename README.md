@@ -29,10 +29,19 @@ The extension starts one `blood lsp` per project when you open a file from it. A
 | Setting | Default | What it does |
 |---|---|---|
 | `blood.server.enabled` | `true` | Starts the language server |
-| `blood.server.path` | empty | Full path to `blood`. When empty: `PATH`, then `~/.blood/bin` |
+| `blood.server.path` | empty | Full path to `blood`. When empty, it's [found automatically](#finding-blood) |
 | `blood.trace.server` | `off` | Logs the messages to and from the server |
 
 Commands: **Blood: Restart Language Server** and **Blood: Show Language Server Output**.
+
+### Finding Blood
+
+When `blood.server.path` is empty, the extension uses the first `blood` it finds on `PATH`, then in:
+
+- **Windows:** `%LOCALAPPDATA%\Programs\Blood\bin`
+- **macOS and Linux:** `$BLOOD_HOME/bin`, `~/.blood/bin`, `~/.local/bin`, `~/.local/blood`
+
+If you installed Blood somewhere else, set `blood.server.path`.
 
 ## Develop
 
