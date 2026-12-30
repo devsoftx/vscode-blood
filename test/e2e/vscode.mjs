@@ -35,6 +35,19 @@ export async function until(what, probe, ok = Boolean, timeout = 30_000) {
   }
 }
 
+/** Fails if `work` takes longer than `timeout`. Playwright waits forever for some things. */
+async function within(what, work, timeout = 30_000) {
+  let timer;
+  const late = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`timed out: ${what}`)), timeout);
+  });
+  try {
+    return await Promise.race([work, late]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** Makes `path` lead to the folder `target`, and returns `path`. */
 export function link(target, path) {
   mkdirSync(dirname(path), { recursive: true });
@@ -90,19 +103,19 @@ export async function withWindow({ blood = "default", settings = {}, trust = tru
     ],
     env,
   });
-  let closed = false;
+  // Playwright forgets the process once it ends.
+  const code = app.process();
   try {
     win.page = await app.firstWindow();
     await win.page.waitForSelector(".monaco-workbench .statusbar-item", { timeout: 60_000 });
     // Links to other programs end here, so that no browser opens.
-    await app.evaluate(({ shell }) => {
+    await within("reaching VS Code's main process", app.evaluate(({ shell }) => {
       globalThis.openedLinks = [];
       shell.openExternal = async (url) => void globalThis.openedLinks.push(url);
-    });
-    win.links = () => app.evaluate(() => globalThis.openedLinks);
+    }));
+    win.links = () => within("reading the opened links", app.evaluate(() => globalThis.openedLinks));
     await use(win);
-    closed = true;
-    await app.close();
+    await within("the test passed, but VS Code didn't quit", app.close());
   } catch (error) {
     const shots = join(import.meta.dirname, "../../test-results");
     mkdirSync(shots, { recursive: true });
@@ -110,7 +123,8 @@ export async function withWindow({ blood = "default", settings = {}, trust = tru
     await win.page?.screenshot({ path: join(shots, `${name}.png`) }).catch(() => {});
     throw new Error(`${error.message}\nScreenshot: test-results/${name}.png\nThe extension's log:\n${win.log().slice(-3000)}`, { cause: error });
   } finally {
-    if (!closed) await app.close();
+    // A test that failed can leave the window open. Quitting could wait for an answer, so it isn't asked.
+    if (code.exitCode === null) code.kill("SIGKILL");
   }
 }
 

@@ -34,7 +34,7 @@ if (merge >= 0) {
     const tests = readdirSync(join(import.meta.dirname, "e2e"))
       .filter((file) => file.endsWith(".test.mjs") && (!only.length || only.some((name) => file.startsWith(name))))
       .map((file) => join(import.meta.dirname, "e2e", file));
-    const { status } = spawnSync(process.execPath, ["--test", "--test-concurrency=3", "--test-reporter=spec", ...tests], {
+    const { status } = spawnSync(process.execPath, ["--test", "--test-concurrency=3", "--test-timeout=300000", "--test-reporter=spec", ...tests], {
       stdio: "inherit",
       env: {
         ...process.env,
