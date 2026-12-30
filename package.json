@@ -33,6 +33,13 @@
     }
   },
   "contributes": {
+    "iconThemes": [
+      {
+        "id": "blood-drop",
+        "label": "Blood Drop",
+        "path": "./icons/blood-icon-theme.json"
+      }
+    ],
     "languages": [
       {
         "id": "blood",
